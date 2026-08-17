@@ -177,7 +177,7 @@ func (s *Store) ReserveVehicle(req domain.Occupation) domain.ReservationDecision
 	var incumbent *domain.Occupation
 	for i := range existing {
 		if existing[i].Overlaps(req) {
-			if incumbent == nil || existing[i].SubmittedAt.After(incumbent.SubmittedAt) {
+			if incumbent == nil || existing[i].SubmittedAt.Before(incumbent.SubmittedAt) {
 				inc := existing[i]
 				incumbent = &inc
 			}
